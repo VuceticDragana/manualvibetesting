@@ -241,7 +241,11 @@ function proceedToCheckoutBuggy() {
 function renderCheckoutSummary() {
 }
 
-function buggyPlaceOrder() {
+function buggyPlaceOrder(event) {
+  event.preventDefault();
+  const form = document.getElementById('checkout-form');
+  if (!form.reportValidity()) return;
+
   showPage('confirm');
 }
 
